@@ -260,6 +260,10 @@
     var sH = v("es_sh", 8), cH = v("es_ch", 10);
     var out = document.getElementById("es_out");
     if (!L || !W) { out.innerHTML = "<p style='color:var(--clay);font-size:14px'>Enter both length and width to see an indicative system.</p>"; return; }
+    if (L < 20 || L > 1000 || W < 10 || W > 200) { out.innerHTML = "<p style='color:var(--clay);font-size:14px'>Please check the size: length should be 20&ndash;1,000 ft and width 10&ndash;200 ft. For a larger or unusual shed, <a href='/contact/' style='color:var(--green-deep);font-weight:600'>send us the details</a> and we will size it for you.</p>"; return; }
+    if (sH < 4 || sH > 30) sH = 8;
+    if (cH < sH || cH > 40) cH = Math.max(sH, 10);
+    function pl(n, one, many) { return n + " " + (n === 1 ? one : many); }
     function fmt(n) { return Math.round(n).toLocaleString("en-IN"); }
     var sqftPerBird = 0.8, maxWt = 2.2, nipDist = 9;
     var avgH = (sH + cH) / 2;
@@ -297,8 +301,8 @@
       "<dt>Exhaust fans</dt><dd>" + fans + " × " + fanName + "</dd>" +
       "<dt>Cooling pad</dt><dd>" + fmt(pad) + " sq ft (" + padType + ")</dd>" +
       "<dt>Control panel</dt><dd>" + (fans + 1) + "-point</dd>" +
-      "<dt>Nipple drinking</dt><dd>" + nipLines + " lines · ~" + fmt(nipples) + " nipples</dd>" +
-      "<dt>Feeding line</dt><dd>" + feedLines + " lines · " + fmt(feedFt) + " running ft</dd>" +
+      "<dt>Nipple drinking</dt><dd>" + pl(nipLines, "line", "lines") + " · ~" + fmt(nipples) + " nipples</dd>" +
+      "<dt>Feeding line</dt><dd>" + pl(feedLines, "line", "lines") + " · " + fmt(feedFt) + " running ft</dd>" +
       "<dt>Gas brooders</dt><dd>" + brooders + "</dd>" +
       "</dl>" +
       "<p style='color:var(--muted);font-size:13.5px;margin-top:16px;line-height:1.6'>Starting figures for a broiler house up to 2.2 kg, using " + sH + " ft side and " + cH + " ft centre height. Not a quotation — climate, bird type and shed details change the final specification. Send it to us and we'll work out the exact layout and price.</p>" +

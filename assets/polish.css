@@ -43,3 +43,12 @@
   .gal img,.masonry img{transition:transform .5s}
   .gal a:hover img,.masonry figure:hover img,.masonry a:hover img{transform:scale(1.04)}
 }
+
+/* gallery: even grid so no column is left half-empty */
+.gal-masonry{column-count:auto!important;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-flow:dense}
+.gal-masonry figure{margin:0!important;display:flex;flex-direction:column}
+.gal-masonry figure img{aspect-ratio:4/3;object-fit:cover;flex:1;min-height:0}
+.gal-masonry figure.tall{grid-column:3;grid-row:1 / span 2}
+.gal-masonry figure.tall img{aspect-ratio:auto;height:100%;object-position:50% 35%}
+@media(max-width:900px){.gal-masonry{grid-template-columns:1fr 1fr}.gal-masonry figure.tall{grid-column:2;grid-row:1 / span 2}}
+@media(max-width:560px){.gal-masonry{grid-template-columns:1fr}.gal-masonry figure.tall{grid-column:auto;grid-row:auto}.gal-masonry figure.tall img{aspect-ratio:3/4}}
